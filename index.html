@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>规格书AI检测系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>📋 规格书AI检测系统</h1>
+        <p>智能检测规格书中的拼写、逻辑、语义和计算错误</p>
+    </header>
+
+    <div class="container">
+        <!-- 左侧：PDF上传和显示 -->
+        <div class="panel left-panel">
+            <div class="panel-header">
+                <h2>📄 文档上传</h2>
+                <div id="fileInfo" class="file-info-header" style="display: none;">
+                    <span class="file-name-header"></span>
+                    <button id="removeFile" class="btn-remove-header">移除</button>
+                </div>
+            </div>
+            <div class="panel-content">
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                    <div class="upload-prompt">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>点击或拖拽文件到此处</p>
+                        <span class="file-types">支持 PDF 格式</span>
+                    </div>
+                </div>
+
+                <div id="pdfContent" class="pdf-content">
+                    <div class="content-header">
+                        <h3>文档预览</h3>
+                        <div class="pdf-controls">
+                            <button id="zoomOut" class="pdf-nav-btn" disabled>-</button>
+                            <span id="zoomLevel" class="zoom-info">100%</span>
+                            <button id="zoomIn" class="pdf-nav-btn" disabled>+</button>
+                            <button id="prevPage" class="pdf-nav-btn" disabled>上一页</button>
+                            <span id="pageInfo" class="page-info">-/-</span>
+                            <button id="nextPage" class="pdf-nav-btn" disabled>下一页</button>
+                        </div>
+                    </div>
+                    <div id="pdfViewer" class="pdf-viewer">
+                        <p class="placeholder">上传PDF文件后，预览将显示在这里...</p>
+                        <canvas id="pdfCanvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 中间：提取的信息 -->
+        <div class="panel middle-panel">
+            <div class="panel-header">
+                <h2>📊 提取信息</h2>
+            </div>
+            <div class="panel-content">
+                <div id="extractedInfo" class="extracted-info">
+                    <p class="placeholder">分析文档后，提取的关键信息将显示在这里...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧：错误检测 -->
+        <div class="panel right-panel">
+            <div class="panel-header">
+                <h2>🔍 错误检测</h2>
+                <button id="analyzeBtn" class="btn-analyze" disabled>开始分析</button>
+            </div>
+            <div class="panel-content">
+                <div id="errorsList" class="errors-list">
+                    <p class="placeholder">点击"开始分析"按钮检测文档错误...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>AI正在分析文档，请稍候...</p>
+    </div>
+
+    <!-- 调试面板 -->
+    <div id="debugPanel" class="debug-panel">
+        <div class="debug-header" id="debugHeader">
+            <span>🔧 调试信息</span>
+            <button id="toggleDebug" class="toggle-debug">展开</button>
+        </div>
+        <div class="debug-content" id="debugContent" style="display: none;">
+            <div class="debug-tabs">
+                <button class="debug-tab active" data-tab="request">请求数据</button>
+                <button class="debug-tab" data-tab="response">AI响应</button>
+                <button class="debug-tab" data-tab="parsed">解析结果</button>
+            </div>
+            <div class="debug-body">
+                <div class="debug-tab-content active" id="debugRequest">
+                    <pre id="requestData">等待请求...</pre>
+                </div>
+                <div class="debug-tab-content" id="debugResponse">
+                    <pre id="responseData">等待响应...</pre>
+                </div>
+                <div class="debug-tab-content" id="debugParsed">
+                    <pre id="parsedData">等待解析...</pre>
+                </div>
+            </div>
+            <div class="debug-actions">
+                <button id="clearDebug" class="btn-clear-debug">清空日志</button>
+                <button id="copyDebug" class="btn-copy-debug">复制当前</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

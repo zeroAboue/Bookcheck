@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(npm install)",
+      "Bash(test:*)",
+      "Bash(npm start)",
+      "Bash(node --version)",
+      "Bash(npm --version)",
+      "Bash(tasklist)",
+      "Bash(findstr node.exe)",
+      "Bash(netstat -ano)",
+      "Bash(findstr :3000)",
+      "Bash(node -c \"c:\\\\Users\\\\Administrator\\\\bookcheck\\\\server.js\")",
+      "Bash(findstr /v \"node_modules\")",
+      "Bash(timeout:*)",
+      "Bash(curl -X POST http://localhost:3001/api/check -H \"Content-Type: application/json\" -d \"{\"\"text\"\":\"\"测试文本\"\"}\")",
+      "Bash(taskkill /F /IM node.exe)",
+      "Bash(taskkill //F //PID 37220)",
+      "Bash(ping 127.0.0.1 -n 4)",
+      "Bash(curl:*)"
+    ]
+  }
+}
