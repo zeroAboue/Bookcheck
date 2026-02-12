@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const multer = require('multer');
-const pdfParse = require('pdf-parse');
+const pdfPoppler = require('pdf-poppler'); // 替换了 pdf-img-convert
 const axios = require('axios');
 const path = require('path');
 const fs = require('fs');
@@ -9,340 +9,256 @@ const fs = require('fs');
 const app = express();
 const PORT = 3001;
 
-// 中间件配置
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ limit: '50mb', extended: true }));
+// ==========================================
+// 1. 配置区域
+// ==========================================
+
+app.use(express.json({ limit: '200mb' }));
+app.use(express.urlencoded({ limit: '200mb', extended: true }));
 app.use(express.static('.'));
 
-// 配置文件上传
 const upload = multer({
     storage: multer.memoryStorage(),
-    limits: { fileSize: 50 * 1024 * 1024 } // 50MB限制
+    limits: { fileSize: 50 * 1024 * 1024 }
 });
 
-// AI API 配置（OpenAI兼容接口）
-const API_KEY = process.env.API_KEY;
-const API_BASE_URL = process.env.API_BASE_URL;
+const API_CONFIG = {
+    BASE_URL: process.env.API_BASE_URL || 'http://192.168.130.21:40234/v1',
+    KEY: process.env.API_KEY || 'sk-no-key-required',
+    MODEL: process.env.API_MODEL || '/models/Qwen3-VL-32B-Instruct-NVF'
+};
 
-// PDF文本提取端点
-app.post('/extract-text', upload.single('file'), async (req, res) => {
+// ==========================================
+// 2. 核心工具函数 (针对 pdf-poppler 重写)
+// ==========================================
+
+/**
+ * 将 PDF Buffer 转换为 Base64 图片数组
+ * 使用 pdf-poppler (基于文件系统操作)
+ */
+async function convertPdfToImages(pdfBuffer) {
+    // 定义临时文件路径
+    const tempDir = path.join(__dirname, 'temp_processing');
+    const tempPdfPath = path.join(tempDir, `temp_${Date.now()}.pdf`);
+    
+    // 确保临时目录存在
+    if (!fs.existsSync(tempDir)) {
+        fs.mkdirSync(tempDir);
+    }
+
     try {
-        if (!req.file) {
-            return res.status(400).json({ success: false, error: '未上传文件' });
-        }
+        // 1. pdf-poppler 需要读取物理文件，所以先把 Buffer 写入硬盘
+        fs.writeFileSync(tempPdfPath, pdfBuffer);
 
-        const data = await pdfParse(req.file.buffer);
-        res.json({ success: true, text: data.text });
-    } catch (error) {
-        console.error('PDF解析错误:', error);
-        res.status(500).json({ success: false, error: 'PDF解析失败', details: error.message });
-    }
-});
+        const opts = {
+            format: 'png',
+            out_dir: tempDir,
+            out_prefix: `img_${Date.now()}`,
+            scale: 4096,  // 大幅提高分辨率，确保文字清晰
+            page: null // null 表示转换所有页面
+        };
 
-// 调用AI API（OpenAI兼容接口）
-async function callAI(text) {
-    if (!API_BASE_URL || !API_KEY) {
-        throw new Error('缺少 API_BASE_URL 或 API_KEY 配置');
-    }
+        console.log('正在调用本地 PDF 转换工具...');
+        
+        // 2. 执行转换 (这会生成 img_timestamp-1.png, img_timestamp-2.png ...)
+        await pdfPoppler.convert(tempPdfPath, opts);
 
-    const url = `${API_BASE_URL}/chat/completions`;
+        // 3. 读取生成的图片文件
+        const files = fs.readdirSync(tempDir)
+            .filter(f => f.startsWith(opts.out_prefix) && f.endsWith('.png'));
 
-    const response = await axios.post(url, {
-        model: process.env.API_MODEL || 'qwen-plus',
-        messages: [
-            {
-                role: 'user',
-                content: text
-            }
-        ],
-        stream: false,
-        // 降低幻觉的参数配置
-        temperature: 0.1,        // 降低随机性，使输出更确定和保守（范围 0-2，默认 1）
-        top_p: 0.8,             // 降低采样范围，只考虑概率最高的 token（范围 0-1，默认 1）
-        frequency_penalty: 0.2, // 减少重复内容（范围 -2 到 2）
-        presence_penalty: 0.1   // 鼓励谈论新话题（范围 -2 到 2）
-    }, {
-        headers: {
-            'Authorization': `Bearer ${API_KEY}`,
-            'Content-Type': 'application/json'
-        },
-        timeout: 600000, // 增加到600秒（10分钟）
-        maxContentLength: Infinity,
-        maxBodyLength: Infinity
-    });
-
-    if (response.data && response.data.choices && response.data.choices[0]) {
-        return response.data.choices[0].message.content;
-    }
-
-    throw new Error('API 调用失败');
-}
-
-async function callAIStream(text, onDelta) {
-    if (!API_BASE_URL || !API_KEY) {
-        throw new Error('Missing API_BASE_URL or API_KEY');
-    }
-
-    const url = `${API_BASE_URL}/chat/completions`;
-
-    const response = await axios.post(url, {
-        model: process.env.API_MODEL || 'qwen-plus',
-        messages: [
-            {
-                role: 'user',
-                content: text
-            }
-        ],
-        stream: true,
-        temperature: 0.1,
-        top_p: 0.8,
-        frequency_penalty: 0.2,
-        presence_penalty: 0.1
-    }, {
-        headers: {
-            'Authorization': `Bearer ${API_KEY}`,
-            'Content-Type': 'application/json'
-        },
-        responseType: 'stream',
-        timeout: 600000,
-        maxContentLength: Infinity,
-        maxBodyLength: Infinity
-    });
-
-    return new Promise((resolve, reject) => {
-        let buffer = '';
-        let fullText = '';
-
-        response.data.on('data', chunk => {
-            buffer += chunk.toString('utf8');
-            const lines = buffer.split('\n');
-            buffer = lines.pop() || '';
-
-            for (const line of lines) {
-                const trimmed = line.trim();
-                if (!trimmed.startsWith('data:')) continue;
-                const data = trimmed.replace(/^data:\s*/, '');
-                if (data === '[DONE]') {
-                    resolve(fullText);
-                    return;
-                }
-                try {
-                    const payload = JSON.parse(data);
-                    const delta = payload.choices?.[0]?.delta?.content;
-                    if (delta) {
-                        fullText += delta;
-                        if (onDelta) onDelta(delta);
-                    }
-                } catch (error) {
-                    // ignore malformed chunks
-                }
-            }
+        // 排序，防止页面顺序错乱 (例如 page-10 排在 page-2 前面)
+        files.sort((a, b) => {
+            const getNum = (name) => {
+                const match = name.match(/-(\d+)\.png$/);
+                return match ? parseInt(match[1]) : 0;
+            };
+            return getNum(a) - getNum(b);
         });
 
-        response.data.on('error', reject);
-        response.data.on('end', () => resolve(fullText));
-    });
-}
+        // 4. 转为 Base64 并收集
+        const base64Images = files.map(file => {
+            const filePath = path.join(tempDir, file);
+            const imgBuffer = fs.readFileSync(filePath);
+            return imgBuffer.toString('base64');
+        });
 
-function parseAIResponse(aiResponse) {
-    let result;
-    try {
-        const jsonMatch = aiResponse.match(/```json\s*([\s\S]*?)\s*```/) ||
-                        aiResponse.match(/```\s*([\s\S]*?)\s*```/) ||
-                        [null, aiResponse];
+        console.log(`转换成功，生成了 ${base64Images.length} 张图片`);
+        return base64Images;
 
-        const jsonStr = jsonMatch[1] || aiResponse;
-        result = JSON.parse(jsonStr.trim());
-
-        if (!result.extractedInfo) {
-            result.extractedInfo = {};
+    } catch (error) {
+        console.error('PDF 转换失败:', error);
+        throw new Error('PDF 转换失败: 可能是缺少 Poppler 环境或文件损坏');
+    } finally {
+        // 5. 清理战场：删除所有临时文件
+        try {
+            // 删除临时 PDF
+            if (fs.existsSync(tempPdfPath)) fs.unlinkSync(tempPdfPath);
+            
+            // 删除生成的图片
+            const allFiles = fs.readdirSync(tempDir);
+            allFiles.forEach(f => {
+                // 只删除本次生成的相关文件，防止误删并发请求的文件
+                if (f.includes('temp_') || f.includes('img_')) {
+                    fs.unlinkSync(path.join(tempDir, f));
+                }
+            });
+        } catch (cleanupErr) {
+            console.warn('临时文件清理失败 (非致命错误):', cleanupErr.message);
         }
-        if (!result.errors) {
-            result.errors = [];
-        }
-
-        console.log('Parsed summary:');
-        console.log('- productInfo:', result.extractedInfo.productInfo ? 'has data' : 'empty');
-        console.log('- structuralDimensions:', result.extractedInfo.structuralDimensions ? 'has data' : 'empty');
-        console.log('- materials:', result.extractedInfo.materials ? 'has data' : 'empty');
-        console.log('- errors count:', result.errors.length);
-    } catch (parseError) {
-        console.error('JSON parse failed:', parseError);
-        console.log('Raw AI response:', aiResponse);
-        throw new Error('AI response is not valid JSON');
     }
-    return result;
 }
 
+/**
+ * 构建多模态 Vision Prompt
+ */
+function buildMultimodalMessage(base64Images) {
+    const promptText = `你是一个资深的线缆行业产品规格书审核专家。请仔细查看随附的规格书图片。
 
-// 文本分析端点（调用MaxKB）
+任务要求：
+1. **提取关键信息**：请尽可能全面地提取以下所有字段，并以 JSON 格式返回：
+   - productInfo: 产品型号、产品名称、版本号、制造商、客户名称等
+   - structuralDimensions: **仅从结构图（带尺寸标注线的示意图）中提取**，包括：绝缘外径、内被高、内被宽、外被高、外被宽、导体位置间隔、地线位置间隔、地线偏移要求等。请逐一识别图中每个尺寸标注，不要与表格数据混淆。
+   - tableDimensions: **仅从表格（文字列表形式）中提取**，包括：地线尺寸、导体直径、导体型号、绝缘外径、内被尺寸、外被尺寸等。
+   - materials: 导体材料、绝缘材料、内被材料、外被材料、地线材料等
+   - physicalProperties: 颜色、重量、工作温度范围、阻燃等级、环保等级、弯曲半径等物理特性
+   - electricalProperties: 额定电压、绝缘电阻、耐压强度、20℃ 直流电阻、差分阻抗、延迟、对内延时差等电气特性
+   - printingInfo: 印字内容、印字位置、印字颜色等
+   - versionHistory: 版本变更记录、修订日期、修订内容
+   - approvalInfo: 审批人、审批日期、审批状态
 
-function buildPrompt(text) {
-    return `你是一个专业的产品规格书分析专家。请仔细分析以下规格书内容，完成两个任务：
+**重要提示**：
+- structuralDimensions 和 tableDimensions 必须分别独立提取，不能互相复制
+- 结构图的尺寸通常带有标注线和箭头，请仔细识别每个标注的数值，一般外被宽最大，然后是地线位置间隔，然后是内被宽，高度的标注在左侧，外被高大于内被高；如果不能判断是哪个尺寸，参考一下表格尺寸进行识别是哪个尺寸，剩余的仔细判断。
+- 如果结构图和表格中的同一尺寸数值不一致，这正是需要检测的错误，请在 errors 中报告
 
-任务1：提取关键信息
-请从规格书中提取以下9个主要字段的信息，并以JSON格式返回：
+2. **错误检测**：请详细检查并报告以下类型的错误，每个错误必须包含完整信息：
+   - 拼写错误：检查是否有明显的拼写错误
+   - 单位错误：检查单位使用是否正确和统一，有的单位是在左侧，有的单位是在右侧
+   - 数值错误：检查数值是否合理，例如电压不应该是负数，尺寸不应该是零等
+   - **尺寸不一致**：对比结构图标注的尺寸与表格中的尺寸，如果同一项目数值不同，必须报告
+   - 格式问题：检查格式是否规范
 
-1. productInfo（产品信息）- 包含产品名称、型号、版本等基本信息
-2. structuralDimensions（结构尺寸）- 包含长度、宽度、高度、厚度等尺寸信息
-3. materials（材料信息）- 包含导体材料、绝缘材料、护套材料等
-4. physicalProperties（物理特性）- 包含重量、密度、工作温度等物理参数
-5. electricalProperties（电气特性）- 包含额定电压、额定电流、阻抗等电气参数
-6. printingInfo（印字信息）- 包含印字内容、位置、方式等
-7. versionHistory（版本变更信息）- 包含版本号、变更日期、变更内容等
-8. approvalInfo（审批信息）- 包含审批人、审核人、日期等
-9. specifications（技术规格）- 其他重要的技术规格和参数
-
-提取规则：
-- 如果某个字段在规格书中没有相关信息，请返回空对象{}或空数组[]
-- 对于表格数据，请保持表格结构，使用数组对象格式
-- 对于列表数据，使用数组格式
-- 保留原文中的单位和数值
-- 如果发现图片中的信息与文字描述不一致，请在对应字段中标注"图片: [图片信息], 文字: [文字信息]"
-
-任务2：检测错误
-请检测规格书中的以下类型错误：
-1. 拼写错误 - 错别字、英文拼写错误
-2. 逻辑错误 - 数据前后矛盾、不合理的数值
-3. 语义错误 - 表达不清、术语使用不当
-4. 计算错误 - 数值计算错误、单位换算错误
-5. 格式错误 - 格式不统一、缺少必要信息
-
-对于每个错误，请提供：
-- type: 错误类型
-- severity: 严重程度（error/warning）
-- description: 错误描述
-- location: 错误位置（如果能确定）
-- suggestion: 修改建议（如果有）
-
-请严格按照以下JSON格式返回结果：
+请返回纯 JSON 格式（严禁包含任何前导或后续文字）：
 {
   "extractedInfo": {
-    "productInfo": {},
-    "structuralDimensions": {},
-    "materials": {},
-    "physicalProperties": {},
-    "electricalProperties": {},
-    "printingInfo": {},
-    "versionHistory": [],
-    "approvalInfo": {},
-    "specifications": {}
+    "productInfo": { "产品型号": "", "产品名称": "", "版本": "", "制造商": "", "客户名称": "" },
+    "structuralDimensions": { "绝缘外径": "", "内被高": "", "内被宽": "", "外被高": "", "外被宽": "", "导体位置间隔": "", "地线位置间隔": "", "地线偏移要求": "" },
+    "tableDimensions": { "地线尺寸": "", "导体直径": "", "导体型号": "", "绝缘外径": "", "内被尺寸": "", "外被尺寸": "" },
+    "materials": { "导体材料": "", "绝缘材料": "", "内被材料": "", "外被材料": "", "地线材料": "" },
+    "physicalProperties": { "颜色": "", "阻燃等级": "", "环保等级": "", "工作温度": "", "弯曲半径": "", "重量": "" },
+    "electricalProperties": { "额定电压": "", "20℃直流电阻": "", "差分阻抗": "", "对内延时差": "", "耐压强度": "", "绝缘电阻": "", "延迟": "" },
+    "printingInfo": { "印字内容": "", "印字位置": "", "印字颜色": "" },
+    "versionHistory": [{ "版本": "", "日期": "", "修订内容": "" }],
+    "approvalInfo": { "审批人": "", "日期": "", "状态": "" }
   },
   "errors": [
     {
-      "type": "错误类型",
-      "severity": "error或warning",
-      "description": "错误描述",
-      "location": "错误位置",
-      "suggestion": "修改建议"
+      "severity": "error",
+      "type": "尺寸不一致",
+      "description": "结构图标注外被宽为1.56±0.08，但表格中显示为1.51±0.08",
+      "location": "结构图与表格对比",
+      "suggestion": "请核对正确数值，确保图纸与表格一致"
     }
   ]
+}`;
+
+    const content = [
+        { type: "text", text: promptText }
+    ];
+
+    base64Images.forEach((base64Str) => {
+        content.push({
+            type: "image_url",
+            image_url: {
+                url: `data:image/png;base64,${base64Str}`
+            }
+        });
+    });
+
+    return [{ role: "user", content: content }];
 }
 
-规格书内容：
-${text}`;
-}
-
-function writeSse(res, event, data) {
-    res.write(`event: ${event}\n`);
-    res.write(`data: ${JSON.stringify(data)}\n\n`);
-}
-
-app.post('/analyze-stream', async (req, res) => {
-    res.setHeader('Content-Type', 'text/event-stream');
-    res.setHeader('Cache-Control', 'no-cache, no-transform');
-    res.setHeader('Connection', 'keep-alive');
-    if (res.flushHeaders) res.flushHeaders();
+/**
+ * 调用 AI
+ */
+async function callVisionAI(messages) {
+    const url = `${API_CONFIG.BASE_URL}/chat/completions`;
+    console.log(`正在请求本地模型: ${API_CONFIG.MODEL}`);
 
     try {
-        const { text } = req.body;
-        if (!text) {
-            writeSse(res, 'error', { message: 'Missing text input' });
-            res.end();
-            return;
+        const response = await axios.post(url, {
+            model: API_CONFIG.MODEL,
+            messages: messages,
+            max_tokens: 10240,
+            temperature: 0.0,        // 降至0，最确定的输出
+            top_p: 0.1,              // 只考虑概率最高的10%词汇
+            frequency_penalty: 0,  // 减少重复
+            presence_penalty: 0,    // 同上，不惩罚重复内容
+            stream: false
+        }, {
+            headers: {
+                'Authorization': `Bearer ${API_CONFIG.KEY}`,
+                'Content-Type': 'application/json'
+            },
+            timeout: 600000 // 10分钟超时
+        });
+
+        if (response.data?.choices?.[0]) {
+            return response.data.choices[0].message.content;
         }
+        throw new Error('API 返回数据格式异常');
 
-        console.log('Streaming AI analysis...');
-        const prompt = buildPrompt(text);
-        writeSse(res, 'status', { message: 'AI request sent, waiting for response...' });
-
-        const aiResponse = await callAIStream(prompt, delta => {
-            writeSse(res, 'delta', { text: delta });
-        });
-
-        writeSse(res, 'status', { message: 'AI response received, parsing...' });
-        const result = parseAIResponse(aiResponse);
-        writeSse(res, 'result', { success: true, data: result });
     } catch (error) {
-        console.error('Stream analyze failed:', error);
-        writeSse(res, 'error', { message: error.message || 'Stream error' });
-    } finally {
-        res.end();
+        console.error('API Error:', error.response?.data || error.message);
+        throw error;
     }
-});
+}
 
-app.post('/analyze', async (req, res) => {
+function parseAIResponse(text) {
     try {
-        const { text } = req.body;
-
-        if (!text) {
-            return res.status(400).json({ success: false, error: '未提供文本内容' });
-        }
-
-        console.log('正在调用 AI API 进行分析...');
-
-        // 构建AI提示词
-        const prompt = buildPrompt(text);
-
-        // 调用AI API
-        const aiResponse = await callAI(prompt);
-        console.log('AI响应完成');
-        console.log('AI响应内容:', aiResponse);
-
-        // 解析AI响应
-        const result = parseAIResponse(aiResponse);
-
-        res.json({
-            success: true,
-            data: result
-        });
-
-    } catch (error) {
-        console.error('分析失败:', error);
-        res.status(500).json({
-            success: false,
-            error: '分析过程出错',
-            details: error.message
-        });
+        const match = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+        const jsonStr = match ? match[1] : text;
+        return JSON.parse(jsonStr);
+    } catch (e) {
+        return { raw_response: text, error: "JSON 解析失败", extractedInfo: {}, errors: [] };
     }
-});
+}
 
-// 启动服务器
-const server = app.listen(PORT, async () => {
-    console.log(`服务器运行在 http://localhost:${PORT}`);
-    console.log('\nAI API配置:');
-    console.log('- API_BASE_URL:', API_BASE_URL);
-    console.log('- API_KEY:', API_KEY ? '已配置' : '未配置');
+// ==========================================
+// 3. 路由处理
+// ==========================================
 
-    // 验证API连接
-    if (!API_KEY || !API_BASE_URL) {
-        console.log('\n警告: 缺少API配置');
-        console.log('请在 .env 文件中配置 API_BASE_URL 和 API_KEY');
-        return;
-    }
-
-    console.log('\n正在验证 AI API 连接...');
-
+app.post('/analyze', upload.single('file'), async (req, res) => {
     try {
-        await callAI('测试连接');
-        console.log('✓ AI API 连接成功');
+        if (!req.file) return res.status(400).json({ success: false, error: '请上传 PDF' });
+
+        console.log(`\n=== 开始处理: ${req.file.originalname} ===`);
+
+        // 1. PDF 转图片 (使用 pdf-poppler)
+        const allImages = await convertPdfToImages(req.file.buffer);
+
+        // 2. 截取前 5 页 (保护本地显存)
+        const MAX_PAGES = 5; 
+        const imagesToAnalyze = allImages.slice(0, MAX_PAGES);
+        
+        console.log(`发送前 ${imagesToAnalyze.length} 页给 AI 分析...`);
+
+        // 3. AI 分析
+        const messages = buildMultimodalMessage(imagesToAnalyze);
+        const aiRawText = await callVisionAI(messages);
+        
+        // 4. 结果返回
+        const result = parseAIResponse(aiRawText);
+        res.json({ success: true, data: result });
+
     } catch (error) {
-        console.log('✗ API连接失败:', error.message);
-        console.log('✗ 错误详情:', error.response?.data || error.message);
+        console.error('处理失败:', error);
+        res.status(500).json({ success: false, error: error.message });
     }
 });
 
-// 设置服务器超时时间为 60 分钟（3600秒）
-server.timeout = 3600000;
-server.keepAliveTimeout = 3600000;
-server.headersTimeout = 3650000;
+app.listen(PORT, () => {
+    console.log(`\n🚀 服务器运行在: http://localhost:${PORT}`);
+    console.log(`📂 临时文件目录: ${path.join(__dirname, 'temp_processing')}`);
+});

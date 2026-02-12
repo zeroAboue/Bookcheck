@@ -1,22 +1,20 @@
 {
-  "name": "spec-checker",
+  "name": "pdf-ai-analyzer",
   "version": "1.0.0",
-  "description": "AI-powered specification document error checker",
+  "description": "基于本地大模型(Qwen-VL)的PDF多模态分析工具",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.27.0",
     "axios": "^1.6.0",
-    "cors": "^2.8.5",
-    "dotenv": "^16.3.1",
-    "express": "^4.18.2",
+    "dotenv": "^16.3.0",
+    "express": "^4.18.0",
     "multer": "^1.4.5-lts.1",
-    "pdf-parse": "^1.1.1"
+    "pdf-poppler": "^0.2.3"
   },
-  "devDependencies": {
-    "nodemon": "^3.0.1"
+  "engines": {
+    "node": ">=16.0.0"
   }
 }
