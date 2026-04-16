@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-03-12T09:32:51.105Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773307969809_711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773307969816",
+  "error": "API 请求失败: [object Object]",
+  "stack": "Error: API 请求失败: [object Object]\n    at callVisionAI (H:\\AI\\bookcheck\\server.js:391:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async H:\\AI\\bookcheck\\server.js:459:26"
+}

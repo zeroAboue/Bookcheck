@@ -1,0 +1,126 @@
+{
+  "timestamp": "2026-03-10T13:05:04.871Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773147610254_711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773147808252",
+  "performance": {
+    "duration_seconds": 95.786,
+    "prompt_tokens": 3460,
+    "completion_tokens": 4802,
+    "tps": 50.13
+  },
+  "result": {
+    "extractedInfo": {
+      "productInfo": {
+        "产品型号": "ALAWK25HR226Z1",
+        "产品名称": "1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable",
+        "版本": "A",
+        "制造商": "Jiangsu Anlan-WK Electronics Co., LTD.",
+        "客户名称": "Molex (根据印字内容推断)"
+      },
+      "structuralDimensions": {
+        "绝缘外径": "0.79±0.05 mm",
+        "外被高": "1.31±0.08 mm",
+        "外被宽": "2.05±0.08 mm",
+        "包带高": "1.66±0.08 mm",
+        "包带宽": "2.6±0.08 mm",
+        "导体位置间隔": "",
+        "地线位置间隔": "0.77±0.05 mm",
+        "地线偏移要求": "13° MAX DRAIN OFFSET FROM HORIZONTAL CENTERLINE"
+      },
+      "tableDimensions": {
+        "地线尺寸": "2C*1/0.2 (2根直径0.2mm镀银铜丝)",
+        "导体直径": "0.41 mm",
+        "导体型号": "26AWG Silver Plated Copper",
+        "绝缘外径": "0.790±0.05 mm",
+        "外被宽": "2.05±0.08 mm",
+        "外被高": "1.31±0.08 mm",
+        "包带宽": "2.6±0.08 mm",
+        "包带高": "1.51±0.08 mm"
+      },
+      "materials": {
+        "导体材料": "26AWG Silver Plated Copper (镀银铜)",
+        "绝缘材料": "Foam FEP (发泡FEP)",
+        "外被材料": "FEP",
+        "包带材料": "Al-Mylar, Hot-Mylar",
+        "地线材料": "Silver Plated Copper"
+      },
+      "physicalProperties": {
+        "颜色": "Black (印字), Silver (包带)",
+        "阻燃等级": "VW-1",
+        "环保等级": "RoHS2.0",
+        "工作温度": "105 °C",
+        "弯曲半径": "3xO.D. -Minor Axis",
+        "重量": ""
+      },
+      "electricalProperties": {
+        "额定电压": "30 V",
+        "20℃直流电阻": "≤128 ohm/km",
+        "差分阻抗": "92.5±4 Ω",
+        "对内延时差": "≤9 ps/3m",
+        "耐压强度": "0.5 kV/min",
+        "绝缘电阻": "≥100 Mohm.km",
+        "延迟": "4.29 ns/m"
+      },
+      "printingInfo": {
+        "印字内容": "MOLEX(R) SLE 26 AWG 711539738--YY/MM/DD XXXXX XXXXX",
+        "印字位置": "Cable Surface (Jacket)",
+        "印字颜色": "Black"
+      },
+      "versionHistory": [
+        {
+          "版本": "X1",
+          "日期": "2025/4/29",
+          "修订内容": "Initial Released"
+        },
+        {
+          "版本": "X2",
+          "日期": "2025/5/5",
+          "修订内容": "Update Customer material number"
+        },
+        {
+          "版本": "X3",
+          "日期": "2025/5/21",
+          "修订内容": "Update Attenuation"
+        },
+        {
+          "版本": "X4",
+          "日期": "2025/8/27",
+          "修订内容": "Update C-D"
+        },
+        {
+          "版本": "A",
+          "日期": "2025/9/18",
+          "修订内容": "Update Outer Dia."
+        }
+      ],
+      "approvalInfo": {
+        "审批人": "WZC, CSY, XLQ",
+        "日期": "2025/9/18",
+        "状态": "FOR APPROVAL ONLY"
+      }
+    },
+    "errors": [
+      {
+        "severity": "error",
+        "type": "拼写错误",
+        "description": "在 'Physical Characteristics' 下方的小标题中，'Mechanical Chaiacteristics' 单词拼写错误，应为 'Characteristics'。",
+        "location": "左上角矩形框内，Physical Characteristics 表格下方",
+        "suggestion": "将 'Chaiacteristics' 修改为 'Characteristics'"
+      },
+      {
+        "severity": "error",
+        "type": "尺寸不一致",
+        "description": "包带高度（Wrapping Height）在结构图和表格中数值不一致。结构图标注为 1.66±0.08 mm，而表格 Construction 部分标注为 1.51±0.08 mm。差异较大，需核实设计规格。",
+        "location": "结构图左侧垂直标注 vs 表格 Construction -> Wrapping -> Outer Dia.",
+        "suggestion": "请确认包带高度的正确数值是 1.66mm 还是 1.51mm，并统一文档中的数值。"
+      }
+    ],
+    "performance": {
+      "duration_seconds": 95.786,
+      "prompt_tokens": 3460,
+      "completion_tokens": 4802,
+      "tps": 50.13
+    }
+  }
+}

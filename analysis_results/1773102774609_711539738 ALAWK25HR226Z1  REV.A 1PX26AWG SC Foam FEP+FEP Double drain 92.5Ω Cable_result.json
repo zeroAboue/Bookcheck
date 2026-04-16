@@ -1,0 +1,114 @@
+{
+  "timestamp": "2026-03-10T00:35:09.937Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773102774575_711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773102774610",
+  "result": {
+    "extractedInfo": {
+      "productInfo": {
+        "产品型号": "ALAWK25HR226Z1",
+        "产品名称": "1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable",
+        "版本": "A",
+        "制造商": "JiangSu Anlan-WK Electronics Co.,LTD.",
+        "客户名称": ""
+      },
+      "structuralDimensions": {
+        "绝缘外径": "0.79±0.05",
+        "内被高": "1.31±0.08",
+        "内被宽": "2.05±0.08",
+        "外被高": "1.56±0.08",
+        "外被宽": "2.6±0.08",
+        "导体位置间隔": "2.06±0.08",
+        "地线位置间隔": "0.77±0.05",
+        "地线偏移要求": "13° MAX DRAIN OFFSET FROM HORIZONTAL CENTERLINE"
+      },
+      "tableDimensions": {
+        "地线尺寸": "2C*1/0.2",
+        "导体直径": "0.41",
+        "导体型号": "26AWG Silver Plated Copper",
+        "绝缘外径": "0.790",
+        "内被宽": "2.05±0.08",
+        "内被高": "1.31±0.08",
+        "外被宽": "2.6±0.08",
+        "外被高": "1.51±0.08"
+      },
+      "materials": {
+        "导体材料": "Silver Plated Copper",
+        "绝缘材料": "Foam FEP",
+        "内被材料": "FEP",
+        "外被材料": "FEP",
+        "地线材料": "Silver Plated Copper"
+      },
+      "physicalProperties": {
+        "颜色": "Silver",
+        "阻燃等级": "VW-1",
+        "环保等级": "RoHS2.0",
+        "工作温度": "105°C",
+        "弯曲半径": "3xO.D. -Minor Axis",
+        "重量": ""
+      },
+      "electricalProperties": {
+        "额定电压": "30V",
+        "20℃直流电阻": "≤128 ohm/km",
+        "差分阻抗": "92.5±4 Ω",
+        "对内延时差": "≤9 ps/3m",
+        "耐压强度": "0.5 kV/min",
+        "绝缘电阻": "≥100 Mohm.km",
+        "延迟": "4.29 ns/m"
+      },
+      "printingInfo": {
+        "印字内容": "MOLEX(R) SLE 26 AWG 711539738--YY/MM/DD XXXXX XXXXX",
+        "印字位置": "Marking",
+        "印字颜色": "Black"
+      },
+      "versionHistory": [
+        {
+          "版本": "X1",
+          "日期": "2025/4/29",
+          "修订内容": "Initial Released"
+        },
+        {
+          "版本": "X2",
+          "日期": "2025/5/5",
+          "修订内容": "Update Customer material number"
+        },
+        {
+          "版本": "X3",
+          "日期": "2025/5/21",
+          "修订内容": "Update Attenuation"
+        },
+        {
+          "版本": "X4",
+          "日期": "2025/8/27",
+          "修订内容": "Update C-D"
+        },
+        {
+          "版本": "A",
+          "日期": "2025/9/18",
+          "修订内容": "Update Outer Dia."
+        }
+      ],
+      "approvalInfo": {
+        "审批人": "WZC, CSY, XLQ",
+        "日期": "2025/9/18",
+        "状态": "Approved"
+      }
+    },
+    "errors": [
+      {
+        "severity": "error",
+        "type": "拼写错误",
+        "description": "Mechanical Chaacteristics 拼写错误，应为 Mechanical Characteristics",
+        "location": "Physical Characteristics 区域下方",
+        "suggestion": "请修正为正确拼写 'Characteristics'"
+      },
+      {
+        "severity": "error",
+        "type": "尺寸不一致",
+        "description": "结构图标注外被高为1.56±0.08，但表格中显示为1.51±0.08",
+        "location": "结构图与表格对比",
+        "suggestion": "请核对正确数值，确保图纸与表格一致"
+      }
+    ]
+  }
+}

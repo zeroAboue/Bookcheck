@@ -2,12 +2,13 @@
 // 1. 配置与常量 (Configuration & Constants)
 // ==========================================
 // 设置 PDF.js Worker 地址 (必须与你的 PDF.js 版本匹配)
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+// 强制指向本地同级目录下的 worker 文件
+pdfjsLib.GlobalWorkerOptions.workerSrc = './pdf.worker.min.js';
 
 const CONFIG = {
-    // 关键修改：指向后端的文件上传接口 (server.js 中的 /analyze)
-    API_URL: 'http://localhost:3001/analyze', 
-    // 超时时间：10分钟 (本地大模型处理图片较慢，需留足时间)
+   // 关键修改：不要使用 localhost，改为动态获取当前服务器的 IP
+    // window.location.hostname 会自动获取浏览器地址栏里的 IP
+    API_URL: `http://${window.location.hostname}:3001/analyze`,
     TIMEOUT: 600000, 
     DEFAULT_SCALE: 1.5,
     // 页面显示的章节配置

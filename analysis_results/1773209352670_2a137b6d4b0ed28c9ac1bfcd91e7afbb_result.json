@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-03-11T06:20:27.565Z",
+  "filename": "2a137b6d4b0ed28c9ac1bfcd91e7afbb.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773209352669_2a137b6d4b0ed28c9ac1bfcd91e7afbb.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773209352671",
+  "performance": {
+    "duration_seconds": 674.2,
+    "prompt_tokens": 3472,
+    "completion_tokens": 32400,
+    "tps": 48.06
+  },
+  "result": {
+    "error": "无返回内容",
+    "extractedInfo": {},
+    "errors": [],
+    "performance": {
+      "duration_seconds": 674.2,
+      "prompt_tokens": 3472,
+      "completion_tokens": 32400,
+      "tps": 48.06
+    }
+  }
+}

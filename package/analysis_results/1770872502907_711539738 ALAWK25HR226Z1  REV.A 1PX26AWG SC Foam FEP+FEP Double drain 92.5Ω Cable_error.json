@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-02-12T05:01:43.312Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1770872502904_711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "imageDir": "",
+  "error": "PDF 转换失败: 可能是缺少 Poppler 环境或文件损坏",
+  "stack": "Error: PDF 转换失败: 可能是缺少 Poppler 环境或文件损坏\n    at convertPdfToImages (H:\\AI\\bookcheck\\server.js:119:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async H:\\AI\\bookcheck\\server.js:323:63"
+}

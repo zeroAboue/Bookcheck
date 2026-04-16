@@ -1,0 +1,6 @@
+{
+  "timestamp": "2026-03-12T01:22:49.039Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "error": "Converting circular structure to JSON\n    --> starting at object with constructor 'Socket'\n    |     property '_httpMessage' -> object with constructor 'ClientRequest'\n    |     property 'agent' -> object with constructor 'Agent'\n    |     ...\n    |     property '192.168.130.21:8000:' -> object with constructor 'Array'\n    --- index 0 closes the circle",
+  "stack": "TypeError: Converting circular structure to JSON\n    --> starting at object with constructor 'Socket'\n    |     property '_httpMessage' -> object with constructor 'ClientRequest'\n    |     property 'agent' -> object with constructor 'Agent'\n    |     ...\n    |     property '192.168.130.21:8000:' -> object with constructor 'Array'\n    --- index 0 closes the circle\n    at JSON.stringify (<anonymous>)\n    at callVisionAI (H:\\AI\\bookcheck\\server.js:356:58)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async processTask (H:\\AI\\bookcheck\\server.js:415:30)\n    at async AIQueue.processNext (H:\\AI\\bookcheck\\server.js:77:28)"
+}

@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-03-09T01:16:07.277Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773018965899_711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773018965903",
+  "error": "Request failed with status code 404",
+  "stack": "AxiosError: Request failed with status code 404\n    at settle (H:\\AI\\bookcheck\\node_modules\\axios\\dist\\node\\axios.cjs:2151:12)\n    at IncomingMessage.handleStreamEnd (H:\\AI\\bookcheck\\node_modules\\axios\\dist\\node\\axios.cjs:3545:11)\n    at IncomingMessage.emit (node:events:520:35)\n    at endReadableNT (node:internal/streams/readable:1701:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\n    at Axios.request (H:\\AI\\bookcheck\\node_modules\\axios\\dist\\node\\axios.cjs:4796:41)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async callVisionAI (H:\\AI\\bookcheck\\server.js:272:26)\n    at async H:\\AI\\bookcheck\\server.js:343:27"
+}

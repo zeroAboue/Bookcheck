@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-03-09T13:42:15.183Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773063545234_711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773063545238",
+  "result": {
+    "raw_response": "{\n  \"extractedInfo\": {\n    \"productInfo\": {\n      \"产品型号\": \"ALAWK25HR226Z1\",\n      \"产品名称\": \"1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable\",\n      \"版本\": \"A\",\n      \"制造商\": \"JiangSu Anlan-WK Electronics Co.,LTD.\",\n      \"客户名称\": \"\"\n    },\n    \"structuralDimensions\": {\n      \"绝缘外径\": \"0.79±0.05\",\n      \"内被高\": \"1.31±0.08\",",
+    "error": "JSON 解析失败",
+    "extractedInfo": {},
+    "errors": []
+  }
+}

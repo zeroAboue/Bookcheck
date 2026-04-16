@@ -1,0 +1,123 @@
+{
+  "timestamp": "2026-03-11T08:17:58.889Z",
+  "filename": "2a137b6d4b0ed28c9ac1bfcd91e7afbb.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773216921747_2a137b6d4b0ed28c9ac1bfcd91e7afbb.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773216921748",
+  "performance": {
+    "duration_seconds": 156.427,
+    "prompt_tokens": 3472,
+    "completion_tokens": 8004,
+    "tps": 51.17
+  },
+  "result": {
+    "extractedInfo": {
+      "productInfo": {
+        "产品型号": "ALAWK24HR451",
+        "产品名称": "1Px30AWG SC FEP+FEP Double Drain 92Ω Cable",
+        "版本": "K",
+        "制造商": "Jiangsu Anlan-WK Electronics Co., LTD.",
+        "客户名称": "711539727"
+      },
+      "structuralDimensions": {
+        "绝缘外径": "0.562 ± 0.05 mm (侧向标注) / 0.55 ± 0.05 mm (下方标注)",
+        "外被高": "0.96 ± 0.08 mm",
+        "外被宽": "1.68 ± 0.08 mm",
+        "包带高": "1.19 ± 0.08 mm",
+        "包带宽": "1.93 ± 0.08 mm",
+        "导体位置间隔": "1.51 ± 0.08 mm",
+        "地线位置间隔": "未明确标注数值，仅标注偏移角度",
+        "地线偏移要求": "13° MAX DRAIN OFFSET FROM HORIZONTAL CENTERLINE"
+      },
+      "tableDimensions": {
+        "地线尺寸": "2C*1/0.14 (Silver plated copper)",
+        "导体直径": "0.280 mm",
+        "导体型号": "30AWG Silver plated copper",
+        "绝缘外径": "0.56 mm",
+        "外被宽": "1.51 mm (来自 0.96*1.51)",
+        "外被高": "0.96 mm",
+        "包带宽": "1.93 mm (来自 1.19*1.93)",
+        "包带高": "1.19 mm"
+      },
+      "materials": {
+        "导体材料": "Silver plated copper (镀银铜)",
+        "绝缘材料": "FEP",
+        "外被材料": "Hot-mylar / AL-mylar (双层包带)",
+        "包带材料": "AL-mylar, Hot-mylar",
+        "地线材料": "Silver plated copper"
+      },
+      "physicalProperties": {
+        "颜色": "Natural-Natural (Insulation), silver (Outer Wrap)",
+        "阻燃等级": "VW-1",
+        "环保等级": "ROHS 2.0",
+        "工作温度": "80°C",
+        "弯曲半径": "3xO.D. -Minor Axis",
+        "重量": "未提及"
+      },
+      "electricalProperties": {
+        "额定电压": "30V",
+        "20℃直流电阻": "≤381 ohm/km",
+        "差分阻抗": "92 ± 4 Ω",
+        "对内延时差": "≤ 6 ps/2m",
+        "耐压强度": "0.5 kV/2S",
+        "绝缘电阻": "≥100 Mohm.km",
+        "延迟": "≤ 4.74 ns/m REF"
+      },
+      "printingInfo": {
+        "印字内容": "MOLEX(R) ALK 30 AWG 711539727--YY/MM/DD XXXXX XXXXX",
+        "印字位置": "Outer Wrap (包带)",
+        "印字颜色": "Black"
+      },
+      "versionHistory": [
+        {
+          "版本": "H",
+          "日期": "2025/6/26",
+          "修订内容": "Update SI"
+        },
+        {
+          "版本": "J",
+          "日期": "2025/7/30",
+          "修订内容": "Add Mylar and Update size"
+        },
+        {
+          "版本": "K",
+          "日期": "2025/9/11",
+          "修订内容": "Update attenuation and C-D"
+        }
+      ],
+      "approvalInfo": {
+        "审批人": "WZC (Prepared), LQL (Checked), XLQ (Approved)",
+        "日期": "2025/9/11",
+        "状态": "FOR APPROVAL ONLY"
+      }
+    },
+    "errors": [
+      {
+        "severity": "error",
+        "type": "尺寸不一致",
+        "description": "表格中 'Insulation Dia.(±0.08mm)' 标注为 '0.96*1.51'，暗示外被宽度为 1.51mm。然而，结构图中明确标注外被宽度为 '1.68 ± 0.08 mm'，且结构图中标注的 '1.51 ± 0.08 mm' 实为导体位置间隔 (Conductor Spacing)。表格数值与工程图主尺寸冲突。",
+        "location": "Construction Table - Insulation Parallel section",
+        "suggestion": "将表格中的外被宽度修正为 1.68 mm，或确认结构图标注意图。"
+      },
+      {
+        "severity": "warning",
+        "type": "拼写错误",
+        "description": "在 'Physical Characteristics' 下方，'Mechanical Chaiacteristics' 拼写错误，应为 'Characteristics'。",
+        "location": "Physical Characteristics section, left column",
+        "suggestion": "修正为 'Mechanical Characteristics'。"
+      },
+      {
+        "severity": "warning",
+        "type": "单位规范",
+        "description": "绝缘电阻单位使用 'Mohm.km'，虽然通用但非标准符号，建议改为 'MΩ·km'。",
+        "location": "Electrical Characteristics section",
+        "suggestion": "将 'Mohm.km' 改为 'MΩ·km'。"
+      }
+    ],
+    "performance": {
+      "duration_seconds": 156.427,
+      "prompt_tokens": 3472,
+      "completion_tokens": 8004,
+      "tps": 51.17
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "timestamp": "2026-03-10T11:36:04.793Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773142327098_711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773142327104",
+  "performance": {
+    "duration_seconds": 237.187,
+    "prompt_tokens": 13608,
+    "completion_tokens": 1325,
+    "tps": 5.59
+  },
+  "result": {
+    "extractedInfo": {
+      "productInfo": {
+        "产品型号": "ALAWK25HR226Z1",
+        "产品名称": "1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable",
+        "版本": "A",
+        "制造商": "JiangSu Anlan-WK Electronics Co.,LTD.",
+        "客户名称": ""
+      },
+      "structuralDimensions": {
+        "绝缘外径": "0.79±0.05",
+        "内被高": "",
+        "内被宽": "",
+        "包带高": "2.6±0.08",
+        "包带宽": "1.51±0.08",
+        "导体位置间隔": "",
+        "地线位置间隔": "0.77±0.05",
+        "地线偏移要求": "13° MAX"
+      },
+      "tableDimensions": {
+        "地线尺寸": "2C*1/0.2",
+        "导体直径": "0.41",
+        "导体型号": "26AWG Silver Plated Copper",
+        "绝缘外径": "0.790",
+        "内被宽": "1.31±0.08",
+        "内被高": "2.05±0.08",
+        "包带宽": "1.51±0.08",
+        "包带高": "2.6±0.08"
+      },
+      "materials": {
+        "导体材料": "Silver Plated Copper",
+        "绝缘材料": "Foam FEP",
+        "内被材料": "FEP",
+        "包带材料": "AL-Mylar",
+        "地线材料": "Silver Plated Copper"
+      },
+      "physicalProperties": {
+        "颜色": "Natural/Natural (Cores), Black (Print)",
+        "阻燃等级": "VW-1",
+        "环保等级": "RoHS2.0",
+        "工作温度": "105 °C",
+        "弯曲半径": "3x O.D. - Minor Axis",
+        "重量": ""
+      },
+      "electricalProperties": {
+        "额定电压": "30 V",
+        "20℃直流电阻": "≤128 ohm/km",
+        "差分阻抗": "92.5±4 Ω",
+        "对内延时差": "≤9 ps/3m",
+        "耐压强度": "0.5 kV/min",
+        "绝缘电阻": "≥100 Mohm.km",
+        "延迟": "4.29 ns/m"
+      },
+      "printingInfo": {
+        "印字内容": "MOLEX(R) SLE 26 AWG 711539738---YY/MM/DD XXXXX XXXXX",
+        "印字位置": "Jacket",
+        "印字颜色": "Black"
+      },
+      "versionHistory": [
+        {
+          "版本": "X1",
+          "日期": "2025/4/29",
+          "修订内容": "Initial Released"
+        },
+        {
+          "版本": "X2",
+          "日期": "2025/5/5",
+          "修订内容": "Update Customer material number"
+        },
+        {
+          "版本": "X3",
+          "日期": "2025/5/21",
+          "修订内容": "Update Attenuation"
+        },
+        {
+          "版本": "X4",
+          "日期": "2025/8/27",
+          "修订内容": "Update C-D"
+        },
+        {
+          "版本": "A",
+          "日期": "2025/9/18",
+          "修订内容": "Update Outer Dia."
+        }
+      ],
+      "approvalInfo": {
+        "审批人": "XLQ",
+        "日期": "2025/9/18",
+        "状态": "Approved"
+      }
+    },
+    "errors": [
+      {
+        "severity": "error",
+        "type": "尺寸不一致",
+        "description": "结构图中标注的绝缘外径/外被外径为1.06±0.05，而表格中对应的Jacket Outer Dia为1.31±0.08，数值差异明显。",
+        "location": "结构图左上角尺寸标注 / 表格Construction-Jacket Outer Dia",
+        "suggestion": "请核实1.06与1.31哪个为正确数值，并统一文档。"
+      },
+      {
+        "severity": "error",
+        "type": "逻辑错误",
+        "description": "表格中Wrapping Outer Dia (1.51x2.6) 大于 Jacket Outer Dia (1.31x2.05)，物理上外被（Jacket）应包裹包带（Wrapping），尺寸应更大。",
+        "location": "表格Construction部分",
+        "suggestion": "请检查Wrapping和Jacket的尺寸数值是否颠倒。"
+      },
+      {
+        "severity": "warning",
+        "type": "单位/格式",
+        "description": "结构图中地线位置间隔0.77±0.05小于绝缘外径0.79±0.05，与常规'包带宽度 > 地线位置间隔 > 内被宽度'规律略有出入，但数值接近。",
+        "location": "结构图尺寸标注",
+        "suggestion": "请确认地线位置间隔定义及测量基准。"
+      }
+    ],
+    "performance": {
+      "duration_seconds": 237.187,
+      "prompt_tokens": 13608,
+      "completion_tokens": 1325,
+      "tps": 5.59
+    }
+  }
+}

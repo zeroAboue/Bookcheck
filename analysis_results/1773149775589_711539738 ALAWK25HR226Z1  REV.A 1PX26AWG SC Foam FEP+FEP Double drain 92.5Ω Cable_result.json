@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-03-10T13:41:05.391Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773149775586_711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773149775589",
+  "performance": {
+    "duration_seconds": 288.91,
+    "prompt_tokens": 3460,
+    "completion_tokens": 14000,
+    "tps": 48.46
+  },
+  "result": {
+    "raw_response": "```json\n{\n  \"extractedInfo\": {\n    \"productInfo\": {\n      \"产品型号\": \"ALAWK25HR226Z1\",\n      \"产品名称\": \"1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable\",\n      \"版本\": \"A\",\n      \"制造商\": \"Jiangsu Anlan-WK Electronics Co., LTD.\",\n      \"客户名称\": \"\"\n    },\n    \"structuralDimensions\": {\n      \"绝缘外径\": \"0.79±0.05 mm\",\n      \"外被高\": \"1.31±0.08 mm\",\n      \"外被宽\": \"2.05±0.08 mm\",\n      \"包带高\": \"1.51±0.08 mm\",\n      \"包带宽\": \"2.6±0.08 mm\",\n      \"导体位置间隔\": \"0.77±0.05 mm\",\n      \"地线位置间隔\": \"\",\n      \"地线偏移要求\": \"13° MAX DRAIN OFFSET FROM HORIZONTAL CENTERLINE\"\n    },\n    \"tableDimensions\": {\n      \"地线尺寸\": \"2C*1/0.2 (Construction)\",\n      \"导体直径\": \"0.41 mm\",\n      \"导体型号\": \"26AWG Silver Plated Copper\",\n      \"绝缘外径\": \"0.790 mm\",\n      \"外被宽\": \"2.05±0.08 mm\",\n      \"外被高\": \"1.31±0.08 mm\",\n      \"包带宽\": \"2.6±0.08 mm\",\n      \"包带高\": \"1.51±0.08 mm\"\n    },\n    \"materials\": {\n      \"导体材料\": \"26AWG Silver Plated Copper\",\n      \"绝缘材料\": \"Foam FEP\",\n      \"外被材料\": \"FEP\",\n      \"包带材料\": \"AL-Mylar (Al Face out)\",\n      \"地线材料\": \"Silver Plated Copper\"\n    },\n    \"physicalProperties\": {\n      \"颜色\": \"Black (Print), Silver (Wrapping/Drain)\",\n      \"重量\": \"\",\n      \"工作温度范围\": \"105°C\",\n      \"阻燃等级\": \"VW-1\",\n      \"环保等级\": \"RoHS2.0\",\n      \"弯曲半径\": \"3xO.D. -Minor Axis\"\n    },\n    \"electricalProperties\": {\n      \"额定电压\": \"30 V\",\n      \"绝缘电阻\": \"≥100 Mohm.km\",\n      \"耐压强度\": \"0.5 kV/min (疑似单位错误)\",\n      \"20℃直流电阻\": \"≤128 ohm/km\",\n      \"差分阻抗\": \"92.5±4 Ω\",\n      \"延迟\": \"4.29 ns/m\",\n      \"对内延时差\": \"≤9 ps/3m\"\n    },\n    \"printingInfo\": {\n      \"印字内容\": \"MOLEX(R) SLE 26 AWG 711539738--YY/MM/DD XXXXX XXXXX\",\n      \"印字位置\": \"Cable Surface\",\n      \"印字颜色\": \"Black\"\n    },\n    \"versionHistory\": [\n      {\n        \"版本\": \"X1\",\n        \"日期\": \"2025/4/29\",\n        \"修订内容\": \"Initial Released\"\n      },\n      {\n        \"版本\": \"X2\",\n        \"日期\": \"2025/5/5\",\n        \"修订内容\": \"Update Customer material number\"\n      },\n      {\n        \"版本\": \"X3\",\n        \"日期\": \"2025/5/21\",\n        \"修订内容\": \"Update Attenuation\"\n      },\n      {\n        \"版本\": \"X4\",\n        \"日期\": \"2025/8/27\",\n        \"修订内容\": \"Update C-D\"\n      },\n      {\n        \"版本\": \"A\",\n        \"日期\": \"2025/9/18\",\n        \"修订内容\": \"Update Outer Dia.\"\n      }\n    ],\n    \"approvalInfo\": {\n      \"审批人\": \"WZC, CSY, XLQ\",\n      \"日期\": \"2025/9/18\",\n      \"状态\": \"FOR APPROVAL ONLY\"\n    }\n  },\n  \"errors\": [\n    {\n      \"severity\": \"error\",\n      \"type\": \"",
+    "error": "JSON 解析失败 (模型可能输出了非标准格式)",
+    "extractedInfo": {},
+    "errors": [],
+    "performance": {
+      "duration_seconds": 288.91,
+      "prompt_tokens": 3460,
+      "completion_tokens": 14000,
+      "tps": 48.46
+    }
+  }
+}

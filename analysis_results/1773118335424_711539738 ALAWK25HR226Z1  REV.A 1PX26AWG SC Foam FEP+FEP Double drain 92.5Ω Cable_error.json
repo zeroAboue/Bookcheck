@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-03-10T04:57:10.702Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773118335416_711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773118335425",
+  "error": "socket hang up",
+  "stack": "Error: socket hang up\n    at AxiosError.from (H:\\AI\\bookcheck\\node_modules\\axios\\dist\\node\\axios.cjs:906:28)\n    at RedirectableRequest.handleRequestError (H:\\AI\\bookcheck\\node_modules\\axios\\dist\\node\\axios.cjs:3567:27)\n    at RedirectableRequest.emit (node:events:520:35)\n    at eventHandlers.<computed> (H:\\AI\\bookcheck\\node_modules\\follow-redirects\\index.js:49:24)\n    at ClientRequest.emit (node:events:508:28)\n    at emitErrorEvent (node:_http_client:108:11)\n    at Socket.socketOnEnd (node:_http_client:599:5)\n    at Socket.emit (node:events:520:35)\n    at endReadableNT (node:internal/streams/readable:1701:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\n    at Axios.request (H:\\AI\\bookcheck\\node_modules\\axios\\dist\\node\\axios.cjs:4796:41)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async callVisionAI (H:\\AI\\bookcheck\\server.js:275:26)\n    at async H:\\AI\\bookcheck\\server.js:372:27"
+}

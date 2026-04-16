@@ -1,0 +1,133 @@
+{
+  "timestamp": "2026-03-10T12:41:48.387Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773146342783_711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773146342788",
+  "performance": {
+    "duration_seconds": 165.079,
+    "prompt_tokens": 3429,
+    "completion_tokens": 7906,
+    "tps": 47.89
+  },
+  "result": {
+    "extractedInfo": {
+      "productInfo": {
+        "产品型号": "ALAWK25HR226Z1 / 711539738",
+        "产品名称": "1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable",
+        "版本": "A",
+        "制造商": "JiangSu Anlan-WK Electronics Co.,LTD. (alawk)",
+        "客户名称": "MOLEX"
+      },
+      "structuralDimensions": {
+        "绝缘外径": "0.79±0.05",
+        "外被高": "1.51±0.08",
+        "外被宽": "2.6±0.08",
+        "包带高": "1.31±0.08",
+        "包带宽": "2.05±0.08",
+        "导体位置间隔": "2.06±0.08",
+        "地线位置间隔": "0.77±0.05",
+        "地线偏移要求": "13° MAX DRAIN OFFSET FROM HORIZONTAL CENTERLINE"
+      },
+      "tableDimensions": {
+        "地线尺寸": "2C*1/0.2",
+        "导体直径": "0.41",
+        "导体型号": "26AWG Silver Plated Copper",
+        "绝缘外径": "0.79±0.05",
+        "外被宽": "2.05±0.08",
+        "外被高": "1.31±0.08",
+        "包带宽": "2.6±0.08",
+        "包带高": "1.51±0.08"
+      },
+      "materials": {
+        "导体材料": "26AWG Silver Plated Copper",
+        "绝缘材料": "Foam FEP",
+        "外被材料": "FEP",
+        "包带材料": "AL-Mylar (Aluminum Mylar)",
+        "地线材料": "Silver Plated Copper"
+      },
+      "physicalProperties": {
+        "颜色": "Black (Print), Silver (Wrapping/Drain wire appearance)",
+        "阻燃等级": "VW-1",
+        "环保等级": "RoHS 2.0",
+        "工作温度": "105°C",
+        "弯曲半径": "3x O.D. -Minor Axis",
+        "重量": ""
+      },
+      "electricalProperties": {
+        "额定电压": "30 V",
+        "绝缘电阻": "≥100 Mohm.km",
+        "耐压强度": "0.5 kV/min",
+        "20℃直流电阻": "≤128 ohm/km",
+        "差分阻抗": "92.5 ±4 Ω",
+        "对内延时差": "≤9 ps/3m",
+        "延迟": "4.29 ns/m"
+      },
+      "printingInfo": {
+        "印字内容": "MOLEX(R) SLE 26 AWG 711539738--YY/MM/DD XXXXX XXXXX",
+        "印字位置": "Jacket (implied)",
+        "印字颜色": "Black"
+      },
+      "versionHistory": [
+        {
+          "版本": "X1",
+          "日期": "2025/4/29",
+          "修订内容": "Initial Released"
+        },
+        {
+          "版本": "X2",
+          "日期": "2025/5/5",
+          "修订内容": "Update Customer material number"
+        },
+        {
+          "版本": "X3",
+          "日期": "2025/5/21",
+          "修订内容": "Update Attenuation"
+        },
+        {
+          "版本": "X4",
+          "日期": "2025/8/27",
+          "修订内容": "Update C-D"
+        },
+        {
+          "版本": "A",
+          "日期": "2025/9/18",
+          "修订内容": "Update Outer Dia."
+        }
+      ],
+      "approvalInfo": {
+        "审批人": "WZC (Prepared), CSY (Checked), XLQ (Approved)",
+        "日期": "2025/9/18",
+        "状态": "FOR APPROVAL ONLY"
+      }
+    },
+    "errors": [
+      {
+        "severity": "error",
+        "type": "尺寸不一致",
+        "description": "表格中 'Jacket' (外被) 和 'Wrapping' (包带) 的外径数值完全标反。表格中 Jacket Outer Dia 为 1.31*2.05 (实际是包带尺寸)，Wrapping Outer Dia 为 1.51*2.6 (实际是外被尺寸)。结构图中明确标注最外层(Jacket)为 1.51*2.6，内层(Wrapping)为 1.31*2.05。",
+        "location": "Construction Table - Jacket/Wrapping Outer Dia rows",
+        "suggestion": "互换表格中 Jacket 和 Wrapping 的 Outer Dia 数值。"
+      },
+      {
+        "severity": "error",
+        "type": "拼写错误",
+        "description": "Physical Characteristics 标题下方 'Mechanical Chaacteristics' 拼写错误，少了一个 'r'。",
+        "location": "Top Right Section - Mechanical Characteristics Header",
+        "suggestion": "修正为 'Mechanical Characteristics'。"
+      },
+      {
+        "severity": "warning",
+        "type": "公式格式不清",
+        "description": "Electrical Characteristics 中 SCD21-SDD21 公式 '-(10-4*((f-26.5625)/26.5625))' 中的 '10-4' 疑似漏写乘号或空格，应为 '10 - 4*'。",
+        "location": "Electrical Characteristics - SCD21-SDD21 Formula",
+        "suggestion": "确认公式是否为 -(10 - 4*((f-26.5625)/26.5625))。"
+      }
+    ],
+    "performance": {
+      "duration_seconds": 165.079,
+      "prompt_tokens": 3429,
+      "completion_tokens": 7906,
+      "tps": 47.89
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-03-09T13:35:54.591Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773062754055_711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773062754060",
+  "error": "timeout of 600000ms exceeded",
+  "stack": "AxiosError: timeout of 600000ms exceeded\n    at RedirectableRequest.handleRequestTimeout (H:\\AI\\bookcheck\\node_modules\\axios\\dist\\node\\axios.cjs:3604:15)\n    at RedirectableRequest.emit (node:events:508:28)\n    at Timeout._onTimeout (H:\\AI\\bookcheck\\node_modules\\follow-redirects\\index.js:221:12)\n    at listOnTimeout (node:internal/timers:605:17)\n    at process.processTimers (node:internal/timers:541:7)\n    at Axios.request (H:\\AI\\bookcheck\\node_modules\\axios\\dist\\node\\axios.cjs:4796:41)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async callVisionAI (H:\\AI\\bookcheck\\server.js:272:26)\n    at async H:\\AI\\bookcheck\\server.js:343:27"
+}

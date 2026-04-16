@@ -1,0 +1,123 @@
+{
+  "timestamp": "2026-03-11T02:01:02.546Z",
+  "filename": "2a137b6d4b0ed28c9ac1bfcd91e7afbb.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773194092256_2a137b6d4b0ed28c9ac1bfcd91e7afbb.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773194144020",
+  "performance": {
+    "duration_seconds": 317.847,
+    "prompt_tokens": 3472,
+    "completion_tokens": 15926,
+    "tps": 50.11
+  },
+  "result": {
+    "extractedInfo": {
+      "productInfo": {
+        "产品型号": "ALAWK24HR451",
+        "产品名称": "1Px30AWG SC FEP+FEP Double Drain 92Ω Cable",
+        "版本": "K",
+        "制造商": "Jiangsu Anlan-WK Electronics Co., LTD.",
+        "客户名称": "Molex (从印字内容推断)"
+      },
+      "structuralDimensions": {
+        "绝缘外径": "0.56 ± 0.05 mm (左侧标注) / 0.55 ± 0.05 mm (下方标注)",
+        "外被高": "0.96 ± 0.05 mm",
+        "外被宽": "1.51 ± 0.08 mm",
+        "包带高": "1.19 ± 0.08 mm",
+        "包带宽": "1.93 ± 0.08 mm",
+        "导体位置间隔": "1.31 ± 0.08 mm",
+        "地线位置间隔": "N/A (图中未明确标注数值，仅有Drain 13°偏移要求)",
+        "地线偏移要求": "MAX DRAIN OFFSET FROM HORIZONTAL CENTERLINE 13°"
+      },
+      "tableDimensions": {
+        "地线尺寸": "2C*1/0.14 (Construction)",
+        "导体直径": "0.280 mm",
+        "导体型号": "30AWG Silver plated copper",
+        "绝缘外径": "0.56 mm",
+        "外被宽": "1.51 mm",
+        "外被高": "0.96 mm",
+        "包带宽": "1.93 mm",
+        "包带高": "1.19 mm"
+      },
+      "materials": {
+        "导体材料": "30AWG Silver plated copper",
+        "绝缘材料": "FEP",
+        "外被材料": "FEP (Insulation Parallel)",
+        "包带材料": "AL-mylar, Hot-mylar",
+        "地线材料": "Silver plated copper"
+      },
+      "physicalProperties": {
+        "颜色": "Natural-Natural (绝缘), silver (包带/地线), Black (印字)",
+        "阻燃等级": "VW-1",
+        "环保等级": "ROHS 2.0",
+        "工作温度": "80°C",
+        "弯曲半径": "3x O.D. - Minor Axis",
+        "重量": "N/A"
+      },
+      "electricalProperties": {
+        "额定电压": "30V",
+        "20℃直流电阻": "≤ 381 ohm/km",
+        "差分阻抗": "92 ± 4 Ω",
+        "对内延时差": "≤ 6 ps/2m",
+        "耐压强度": "0.5 kV/2S",
+        "绝缘电阻": "≥ 100 Mohm.km",
+        "延迟": "≤ 4.74 ns/m REF"
+      },
+      "printingInfo": {
+        "印字内容": "MOLEX(R) ALK 30 AWG 711539727--YY/MM/DD XXXXX XXXXX",
+        "印字位置": "Cable Surface (implied)",
+        "印字颜色": "Black"
+      },
+      "versionHistory": [
+        {
+          "版本": "H",
+          "日期": "2025/6/26",
+          "修订内容": "Update SI"
+        },
+        {
+          "版本": "J",
+          "日期": "2025/7/30",
+          "修订内容": "Add Mylar and Update size"
+        },
+        {
+          "版本": "K",
+          "日期": "2025/9/11",
+          "修订内容": "Update attenuation and C-D"
+        }
+      ],
+      "approvalInfo": {
+        "审批人": "WZC (Prepared), LQL (Checked), XLQ (Approved)",
+        "日期": "2025/9/11",
+        "状态": "FOR APPROVAL ONLY"
+      }
+    },
+    "errors": [
+      {
+        "severity": "error",
+        "type": "拼写错误",
+        "description": "在 'Physical Characteristics' 下方的 'Mechanical Chaiacteristics' 中，'Characteristics' 被拼写为 'Chaiacteristics'。",
+        "location": "Physical Characteristics section, below item 4",
+        "suggestion": "将 'Chaiacteristics' 修改为 'Characteristics'"
+      },
+      {
+        "severity": "error",
+        "type": "尺寸不一致",
+        "description": "结构图下方标注的绝缘外径尺寸为 '0.55 ± 0.05'，而表格中 'Insulation Dia.' 标注为 '0.56'。此外，结构图左侧标注也有 '0.56 ± 0.05'，导致结构图内部也存在 '0.55' 和 '0.56' 的不一致。",
+        "location": "Structural diagram (bottom annotation) vs Table (Construction section)",
+        "suggestion": "统一绝缘外径尺寸，建议以表格数据 '0.56 mm' 为准，并修正结构图标注。"
+      },
+      {
+        "severity": "error",
+        "type": "数值错误/几何矛盾",
+        "description": "结构图中标注的 '导体位置间隔' (1.31 ± 0.08 mm) 与 '外被宽' (1.51 ± 0.08 mm) 和 '绝缘外径' (0.56 mm) 存在几何矛盾。根据平行线结构，外被宽应等于导体位置间隔加上一个绝缘外径 (1.31 + 0.56 = 1.87 mm)，但这远大于标注的外被宽 1.51 mm。",
+        "location": "Structural diagram annotations",
+        "suggestion": "请核实 '导体位置间隔' 的标注值，可能应为约 0.95 mm (1.51 - 0.56)。"
+      }
+    ],
+    "performance": {
+      "duration_seconds": 317.847,
+      "prompt_tokens": 3472,
+      "completion_tokens": 15926,
+      "tps": 50.11
+    }
+  }
+}

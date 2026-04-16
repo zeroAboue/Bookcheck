@@ -1,0 +1,133 @@
+{
+  "timestamp": "2026-03-10T12:58:21.454Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773147320853_711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773147320860",
+  "performance": {
+    "duration_seconds": 179.753,
+    "prompt_tokens": 3460,
+    "completion_tokens": 9005,
+    "tps": 50.1
+  },
+  "result": {
+    "extractedInfo": {
+      "productInfo": {
+        "产品型号": "ALAWK25HR226Z1 / 711539738",
+        "产品名称": "1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable",
+        "版本": "A",
+        "制造商": "JiangSu Anlan-WK Electronics Co.,LTD.",
+        "客户名称": ""
+      },
+      "structuralDimensions": {
+        "绝缘外径": "0.79 ± 0.05 mm",
+        "外被高": "1.31 ± 0.08 mm",
+        "外被宽": "2.05 ± 0.08 mm",
+        "包带高": "1.56 ± 0.08 mm",
+        "包带宽": "2.6 ± 0.08 mm",
+        "导体位置间隔": "0.77 ± 0.05 mm",
+        "地线位置间隔": "",
+        "地线偏移要求": "13° MAX DRAIN OFFSET FROM HORIZONTAL CENTERLINE"
+      },
+      "tableDimensions": {
+        "地线尺寸": "2C*1/0.2",
+        "导体直径": "0.41 mm",
+        "导体型号": "26AWG Silver Plated Copper",
+        "绝缘外径": "0.79 ± 0.05 mm",
+        "外被宽": "2.05 ± 0.08 mm",
+        "外被高": "1.31 ± 0.08 mm",
+        "包带宽": "2.6 ± 0.08 mm",
+        "包带高": "1.51 ± 0.08 mm"
+      },
+      "materials": {
+        "导体材料": "26AWG Silver Plated Copper",
+        "绝缘材料": "Foam FEP",
+        "外被材料": "FEP",
+        "包带材料": "Al-Mylar / Hot-Mylar",
+        "地线材料": "Silver Plated Copper"
+      },
+      "physicalProperties": {
+        "颜色": "Black (Print) / Silver (Outer)",
+        "阻燃等级": "VW-1",
+        "环保等级": "RoHS2.0",
+        "工作温度": "105 °C",
+        "弯曲半径": "3x O.D. -Minor Axis",
+        "重量": ""
+      },
+      "electricalProperties": {
+        "额定电压": "30 V",
+        "20℃直流电阻": "≤128 ohm/km",
+        "差分阻抗": "92.5 ±4 Ω",
+        "对内延时差": "≤9 ps/3m",
+        "耐压强度": "0.5 kV/min (疑似测试电压)",
+        "绝缘电阻": "≥100 Mohm.km",
+        "延迟": "4.29 ns/m"
+      },
+      "printingInfo": {
+        "印字内容": "MOLEX(R) SLE 26 AWG 711539738--YY/MM/DD XXXXX XXXXX",
+        "印字位置": "On Jacket (Inferred)",
+        "印字颜色": "Black"
+      },
+      "versionHistory": [
+        {
+          "版本": "X1",
+          "日期": "2025/4/29",
+          "修订内容": "Initial Released"
+        },
+        {
+          "版本": "X2",
+          "日期": "2025/5/5",
+          "修订内容": "Update Customer material number"
+        },
+        {
+          "版本": "X3",
+          "日期": "2025/5/21",
+          "修订内容": "Update Attenuation"
+        },
+        {
+          "版本": "X4",
+          "日期": "2025/8/27",
+          "修订内容": "Update C-D"
+        },
+        {
+          "版本": "A",
+          "日期": "2025/9/18",
+          "修订内容": "Update Outer Dia."
+        }
+      ],
+      "approvalInfo": {
+        "审批人": "WZC (Prepared), CSY (Checked), XLQ (Approved)",
+        "日期": "2025/9/18",
+        "状态": "FOR APPROVAL ONLY"
+      }
+    },
+    "errors": [
+      {
+        "severity": "error",
+        "type": "拼写错误",
+        "description": "单词 'Characteristics' 拼写错误为 'Chaiacteristics'",
+        "location": "Physical Characteristics section, Mechanical Chaiacteristics header",
+        "suggestion": "Correct to 'Mechanical Characteristics'"
+      },
+      {
+        "severity": "error",
+        "type": "尺寸不一致",
+        "description": "包带高度在结构图中为 1.56 ± 0.08 mm，而在表格 Construction 部分 Outer Dia. 行中为 1.51 ± 0.08 mm。主数值差异明显。",
+        "location": "Structural Dimensions (Top Left) vs Table Dimensions (Construction Section)",
+        "suggestion": "Verify the correct outer diameter of the wrapping layer. 1.56 vs 1.51 is a significant difference."
+      },
+      {
+        "severity": "warning",
+        "type": "单位/标签混淆",
+        "description": "电气特性中 'Dielectric Strength' (介电强度) 的单位标注为 'kV/min'，数值为 0.5。通常介电强度单位为 kV/mm 或 V/mil。0.5 kV/min 更可能是指耐压测试电压 (500V, 1分钟)。",
+        "location": "Electrical Characteristics section, Item 2",
+        "suggestion": "Clarify if this is 'Dielectric Test Voltage' (e.g., 0.5 kV for 1 min) or correct the unit for Dielectric Strength."
+      }
+    ],
+    "performance": {
+      "duration_seconds": 179.753,
+      "prompt_tokens": 3460,
+      "completion_tokens": 9005,
+      "tps": 50.1
+    }
+  }
+}

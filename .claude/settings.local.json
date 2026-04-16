@@ -18,7 +18,13 @@
       "Bash(taskkill /F /IM node.exe)",
       "Bash(taskkill //F //PID 37220)",
       "Bash(ping 127.0.0.1 -n 4)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(docker build -t bookcheck:latest .)",
+      "Bash(npm pack --pack-destination ./offline_packages axios dotenv express multer pdf-poppler)",
+      "Bash(npm install --production --prefix ./offline_install)",
+      "Bash(npm shrinkwrap)",
+      "Bash(npm pack)",
+      "Bash(tar -czf node_modules.tar.gz node_modules/)"
     ]
   }
 }

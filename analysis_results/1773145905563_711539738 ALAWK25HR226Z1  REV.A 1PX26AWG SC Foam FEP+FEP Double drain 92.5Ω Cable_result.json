@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-03-10T12:33:06.955Z",
+  "filename": "711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773145905559_711539738 ALAWK25HR226Z1  REV.A 1PX26AWG SC Foam FEP+FEP Double drain 92.5Ω Cable.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773145905564",
+  "performance": {
+    "duration_seconds": 80.112,
+    "prompt_tokens": 3401,
+    "completion_tokens": 4096,
+    "tps": 51.13
+  },
+  "result": {
+    "error": "无返回内容",
+    "extractedInfo": {},
+    "errors": [],
+    "performance": {
+      "duration_seconds": 80.112,
+      "prompt_tokens": 3401,
+      "completion_tokens": 4096,
+      "tps": 51.13
+    }
+  }
+}

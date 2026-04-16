@@ -1,0 +1,118 @@
+{
+  "timestamp": "2026-03-09T11:34:46.260Z",
+  "filename": "2a137b6d4b0ed28c9ac1bfcd91e7afbb.pdf",
+  "pdfPath": "H:\\AI\\bookcheck\\uploads\\1773055792492_2a137b6d4b0ed28c9ac1bfcd91e7afbb.pdf",
+  "imageDir": "H:\\AI\\bookcheck\\converted_images\\1773055792494",
+  "result": {
+    "extractedInfo": {
+      "productInfo": {
+        "产品型号": "ALAWK24HR451",
+        "产品名称": "1Px30AWG SC FEP+FEP Double Drain 92Ω Cable",
+        "版本": "K",
+        "制造商": "Jiangsu Anlan-WK Electronics Co., LTD.",
+        "客户名称": ""
+      },
+      "structuralDimensions": {
+        "绝缘外径": "0.56±0.05",
+        "内被高": "1.19±0.08",
+        "内被宽": "1.51±0.08",
+        "外被高": "1.68±0.08",
+        "外被宽": "1.93±0.08",
+        "导体位置间隔": "0.55±0.05",
+        "地线位置间隔": "0.62±0.05",
+        "地线偏移要求": "Drain 13° MAX DRAIN OFFSET FROM HORIZONTAL CENTERLINE"
+      },
+      "tableDimensions": {
+        "地线尺寸": "2C*1/0.14",
+        "导体直径": "0.280",
+        "导体型号": "30AWG",
+        "绝缘外径": "0.56",
+        "内被宽": "1.51",
+        "内被高": "0.96",
+        "外被宽": "1.93",
+        "外被高": "1.19"
+      },
+      "materials": {
+        "导体材料": "Silver plated copper",
+        "绝缘材料": "FEP",
+        "内被材料": "FEP",
+        "外被材料": "Hot-mylar",
+        "地线材料": "Silver plated copper"
+      },
+      "physicalProperties": {
+        "颜色": "silver",
+        "阻燃等级": "VW-1",
+        "环保等级": "ROHS 2.0",
+        "工作温度": "80°C",
+        "弯曲半径": "3xD. - Minor Axis",
+        "重量": ""
+      },
+      "electricalProperties": {
+        "额定电压": "30V",
+        "20℃直流电阻": "<=381",
+        "差分阻抗": "92±4",
+        "对内延时差": "<=6",
+        "耐压强度": "0.5",
+        "绝缘电阻": ">=100",
+        "延迟": "<=4.74"
+      },
+      "printingInfo": {
+        "印字内容": "MOLEX(R) ALK 30 AWG 711539727--YY/MM/DD XXXXX XXXXX",
+        "印字位置": "Marking",
+        "印字颜色": "Black"
+      },
+      "versionHistory": [
+        {
+          "版本": "H",
+          "日期": "2025/6/26",
+          "修订内容": "Update SI"
+        },
+        {
+          "版本": "J",
+          "日期": "2025/7/30",
+          "修订内容": "Add Mylar and Update size"
+        },
+        {
+          "版本": "K",
+          "日期": "2025/9/11",
+          "修订内容": "Update attenuation and C-D"
+        }
+      ],
+      "approvalInfo": {
+        "审批人": "WZC, LQL, XLQ",
+        "日期": "2025/9/11",
+        "状态": "Approved"
+      }
+    },
+    "errors": [
+      {
+        "severity": "error",
+        "type": "拼写错误",
+        "description": "Mechanical Chaiaacteristics 拼写错误，应为 Mechanical Characteristics",
+        "location": "Physical Characteristics 区域",
+        "suggestion": "请修正为 Mechanical Characteristics"
+      },
+      {
+        "severity": "error",
+        "type": "尺寸不一致",
+        "description": "结构图标注外被高为1.68±0.08，但表格中显示为1.19",
+        "location": "结构图与表格对比",
+        "suggestion": "请核对正确数值，确保图纸与表格一致"
+      },
+      {
+        "severity": "error",
+        "type": "尺寸不一致",
+        "description": "结构图标注内被高为1.19±0.08，但表格中显示为0.96",
+        "location": "结构图与表格对比",
+        "suggestion": "请核对正确数值，确保图纸与表格一致"
+      },
+      {
+        "severity": "warning",
+        "type": "公差不一致",
+        "description": "结构图标注绝缘外径为0.56±0.05，但表格中显示为0.56（无公差）",
+        "location": "结构图与表格对比",
+        "suggestion": "请核对公差，确保图纸与表格一致"
+      }
+    ]
+  }
+}
